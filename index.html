@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR Experience Catalog</title>
+<meta name="description" content="Browse OptimaEd's immersive VR learning experiences, locations, and 3D assets by grade and subject.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f6f8; --surface:#fff; --ink:#1c2230; --muted:#5d6577; --line:#e3e6ec;
+    --brand:#2b4cd8; --brand-ink:#fff; --brand-soft:#e8edfd;
+    --radius:14px; --shadow:0 1px 2px rgba(20,30,60,.06),0 4px 14px rgba(20,30,60,.06);
+    --c-math:#3b6fe0; --c-ela:#8a4fd8; --c-lang:#e07a2b; --c-sci:#1f9e74;
+    --c-hist:#b5532f; --c-art:#d1407f; --c-hol:#6b5bd6; --c-elec:#3a8fa8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+  h1,h2,h3{font-family:Poppins,Inter,sans-serif;margin:0;line-height:1.25}
+  button,input,select{font:inherit;color:inherit}
+  a{color:var(--brand)}
+  [hidden]{display:none !important}
+
+  /* Header */
+  .top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .top-inner{max-width:1280px;margin:0 auto;padding:14px 20px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .brand{display:flex;flex-direction:column;margin-right:auto}
+  .brand h1{font-size:20px}
+  .brand span{font-size:13px;color:var(--muted)}
+  .search{flex:1 1 320px;max-width:520px;position:relative}
+  .search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+  .search input:focus{outline:2px solid var(--brand);outline-offset:1px;background:#fff}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+  /* Tabs */
+  .tabs{flex-basis:100%;display:flex;gap:4px;overflow-x:auto;margin-top:6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{border:none;background:none;padding:10px 14px 12px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:7px}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+  .tab:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;border-radius:6px}
+  .tab .pill{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:#fff4d6;color:#7a5600}
+
+  /* Layout */
+  .wrap{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+  .filters{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:sticky;top:132px;max-height:calc(100vh - 150px);overflow:auto}
+  .filters h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px}
+  .filters h2:first-child{margin-top:0}
+  .opt{display:flex;align-items:center;gap:9px;padding:5px 0;cursor:pointer;user-select:none}
+  .opt input{width:17px;height:17px;accent-color:var(--brand);margin:0}
+  .opt .count{margin-left:auto;font-size:12px;color:var(--muted)}
+  .opt.zero{opacity:.45}
+  .clear{margin-top:16px;width:100%;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+  .clear:hover{background:var(--bg)}
+
+  .toolbar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .toolbar .result{font-weight:600}
+  .toolbar label{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+  .toolbar select{padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .filter-btn{display:none;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+  .chips-active{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+  .chip-x{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}
+  .chip-x:hover{border-color:var(--brand)}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left;padding:0}
+  .card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 22px rgba(20,30,60,.12);outline:none}
+  .card:focus-visible{outline:2px solid var(--brand)}
+  .thumb{aspect-ratio:16/9;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff;overflow:hidden;width:100%}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0) 45%)}
+  .thumb .art{position:absolute;inset:0;opacity:.22}
+  .thumb .sub{position:relative;z-index:1;font:600 12px Poppins,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:6px}
+  .badge{position:absolute;z-index:1;top:10px;right:10px;background:#fff;color:var(--ink);font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;box-shadow:var(--shadow)}
+  .badge.dev{background:#fff4d6;color:#7a5600}
+  .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+  .tag.grade{background:var(--brand-soft);border-color:transparent;color:#1f3bb0;font-weight:600}
+  .more{margin-top:auto;font-size:13px;font-weight:600;color:var(--brand)}
+  .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:40px;text-align:center;color:var(--muted)}
+
+  /* Asset library */
+  .a-search{position:relative;margin-bottom:12px}
+  .a-search input{width:100%;padding:12px 14px 12px 40px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+  .a-search input:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .a-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .suggest{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center;font-size:13px;color:var(--muted)}
+  .suggest button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}
+  .suggest button:hover{border-color:var(--brand);color:var(--brand)}
+  .tree{display:flex;flex-direction:column;gap:1px;margin:0 -6px;padding:0 6px}
+  .node{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:none;background:none;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+  .node:hover{background:var(--bg)}
+  .node .count{margin-left:auto;font-size:12px;color:var(--muted)}
+  .node[aria-pressed="true"]{background:var(--brand-soft);color:#1f3bb0;font-weight:600}
+  .node.l2{padding-left:24px;font-size:13.5px}
+  .node.l3{padding-left:40px;font-size:13px}
+  .alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+  .arow{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start}
+  .arow .ic{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+  .arow .ic.s{background:#e6f5ef;color:#1f7a5a}
+  .arow .ic.a{background:#fbeee4;color:#b45a16}
+  .arow .txt{min-width:0;flex:1}
+  .arow .nm{font-weight:600;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+  .arow .path{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .arow .copy{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer;color:var(--muted)}
+  .arow .copy:hover{border-color:var(--brand);color:var(--brand)}
+  .loadmore{display:block;margin:18px auto 0;padding:10px 22px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-weight:600}
+  .loadmore:hover{border-color:var(--brand);color:var(--brand)}
+
+  /* Locations */
+  .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .lcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .lcard .limg{aspect-ratio:16/9;background:linear-gradient(135deg,#c9d3ea,#e6eaf3);position:relative;display:grid;place-items:center;color:var(--muted);font-size:13px}
+  .lcard .limg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .lcard .badge{background:#1f9e74;color:#fff}
+  .lcard .lbody{padding:11px 13px 13px;display:flex;flex-direction:column;gap:7px}
+  .lcard h3{font-size:15px}
+  .lcard .used{font-size:12.5px;color:var(--muted)}
+  .lcard .used button{border:none;background:none;padding:0;color:var(--brand);font:inherit;font-weight:600;cursor:pointer;text-align:left}
+  .lcard .used button:hover{text-decoration:underline}
+
+  /* Coming-soon panels */
+  .soon-wrap{max-width:820px;margin:0 auto;padding:48px 20px 64px}
+  .soon-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:36px;box-shadow:var(--shadow);text-align:center}
+  .soon-card .icon{width:64px;height:64px;border-radius:16px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 16px}
+  .soon-card h2{font-size:24px;margin-bottom:8px}
+  .soon-card p{color:var(--muted);margin:0 auto;max-width:560px}
+  .soon-card .pill{display:inline-block;margin-bottom:14px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff4d6;color:#7a5600}
+  .soon-list{text-align:left;max-width:520px;margin:22px auto 0;padding:0;list-style:none;display:grid;gap:10px}
+  .soon-list li{display:flex;gap:10px;align-items:flex-start}
+  .soon-list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:8px}
+
+  /* Detail dialog */
+  dialog{border:none;border-radius:18px;padding:0;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  dialog::backdrop{background:rgba(15,20,35,.55)}
+  .d-head{position:relative}
+  .d-head .thumb{aspect-ratio:16/7;padding:20px}
+  .d-close{position:absolute;z-index:2;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.92);cursor:pointer;font-size:20px;line-height:1}
+  .d-head .badge{right:56px;top:16px}
+  .d-body{padding:22px 26px 26px;overflow:auto}
+  .d-body h2{font-size:24px;margin-bottom:10px}
+  .d-body .tags{margin-bottom:14px}
+  .d-sec{margin-top:20px}
+  .d-sec h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+  .d-sec p{margin:0}
+  .d-sec ul{margin:0;padding-left:20px}
+  .d-sec li{margin:4px 0}
+  .turnin{background:#f2f8f4;border:1px solid #cfe6d7;border-radius:12px;padding:12px 14px}
+  .soon{color:var(--muted);font-style:italic}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;background:var(--brand);color:var(--brand-ink);text-decoration:none;font-weight:600;border:none}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .btn[aria-disabled="true"]{background:var(--line);color:var(--muted);cursor:not-allowed;border:none}
+
+  footer{max-width:1280px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:13px}
+
+  /* Mobile */
+  @media (max-width:820px){
+    .wrap{grid-template-columns:1fr;padding:16px}
+    .filters{display:none;position:static}
+    .filters.open{display:block}
+    .filter-btn{display:inline-block}
+    .toolbar label{margin-left:0}
+    .top-inner{padding:12px 16px 0}
+    .search{flex-basis:100%;max-width:none}
+    .d-body{padding:18px}
+    .soon-card{padding:26px 18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <h1>VR Experience Catalog</h1>
+      <span>Immersive lessons for your classroom</span>
+    </div>
+    <div class="search" id="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search experiences, topics, activities…" aria-label="Search experiences">
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Catalog sections">
+      <button class="tab" role="tab" id="tab-experiences" data-tab="experiences" aria-controls="view-experiences">Experiences</button>
+      <button class="tab" role="tab" id="tab-locations" data-tab="locations" aria-controls="view-locations">Locations</button>
+      <button class="tab" role="tab" id="tab-assets" data-tab="assets" aria-controls="view-assets">3D Assets</button>
+      <button class="tab" role="tab" id="tab-ideas" data-tab="ideas" aria-controls="view-ideas">Idea Builder <span class="pill">Soon</span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ───────── EXPERIENCES ───────── -->
+<section id="view-experiences" role="tabpanel" aria-labelledby="tab-experiences">
+<div class="wrap">
+  <aside class="filters" id="filters" aria-label="Filters">
+    <h2>Grade band</h2>
+    <div id="f-grades"></div>
+    <h2>Subject</h2>
+    <div id="f-subjects"></div>
+    <h2 id="h-collections">Collection</h2>
+    <div id="f-collections"></div>
+    <button class="clear" id="clear">Clear all filters</button>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <button class="filter-btn" id="toggle-filters" aria-controls="filters" aria-expanded="false">Filters</button>
+      <span class="result" id="result" aria-live="polite"></span>
+      <label>Sort
+        <select id="sort">
+          <option value="az">Name A–Z</option>
+          <option value="za">Name Z–A</option>
+          <option value="grade">Grade (youngest first)</option>
+          <option value="subject">Subject</option>
+        </select>
+      </label>
+      <div class="chips-active" id="active"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+</section>
+
+<!-- ───────── LOCATIONS ───────── -->
+<section id="view-locations" role="tabpanel" aria-labelledby="tab-locations" hidden>
+<div class="wrap">
+  <aside class="filters" id="l-filters" aria-label="Location filters">
+    <h2>Setting</h2>
+    <div id="l-f-settings"></div>
+    <h2>Subject</h2>
+    <div id="l-f-subjects"></div>
+    <h2>Show</h2>
+    <div id="l-f-show"></div>
+    <button class="clear" id="l-clear">Clear all filters</button>
+  </aside>
+  <main>
+    <div class="a-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="l-q" type="search" placeholder="Search locations: try “Rome”, “winter”, or “Shakespeare”" aria-label="Search locations">
+    </div>
+    <div class="toolbar">
+      <button class="filter-btn" id="l-toggle" aria-controls="l-filters" aria-expanded="false">Filters</button>
+      <span class="result" id="l-result" aria-live="polite"></span>
+      <label>Sort
+        <select id="l-sort">
+          <option value="setting">Setting</option>
+          <option value="az">Name A–Z</option>
+        </select>
+      </label>
+      <div class="chips-active" id="l-active"></div>
+    </div>
+    <div class="lgrid" id="l-grid"></div>
+  </main>
+</div>
+</section>
+
+<!-- ───────── 3D ASSETS ───────── -->
+<section id="view-assets" role="tabpanel" aria-labelledby="tab-assets" hidden>
+<div class="wrap">
+  <aside class="filters" id="a-filters" aria-label="Asset categories">
+    <h2>Category</h2>
+    <div class="tree" id="a-tree"></div>
+  </aside>
+  <main>
+    <div class="a-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="a-q" type="search" placeholder="Search 3,000+ assets: try “building materials”, “France”, or “ocean”" aria-label="Search assets">
+    </div>
+    <div class="suggest" id="a-suggest">Try:
+      <button>building materials</button><button>France</button><button>ocean</button><button>fractions</button><button>Halloween</button><button>Spanish</button><button>Ancient Rome</button><button>space</button>
+    </div>
+    <div class="toolbar">
+      <button class="filter-btn" id="a-toggle" aria-controls="a-filters" aria-expanded="false">Categories</button>
+      <span class="result" id="a-result" aria-live="polite">Loading assets…</span>
+      <label>Type
+        <select id="a-kind">
+          <option value="">All types</option>
+          <option>3D model</option>
+          <option>360° sphere</option>
+          <option>Audio</option>
+        </select>
+      </label>
+      <div class="chips-active" id="a-active"></div>
+    </div>
+    <div class="alist" id="a-list"></div>
+    <button class="loadmore" id="a-more" hidden>Show more</button>
+  </main>
+</div>
+</section>
+
+<!-- ───────── IDEA BUILDER (coming soon) ───────── -->
+<section id="view-ideas" role="tabpanel" aria-labelledby="tab-ideas" hidden>
+  <div class="soon-wrap"><div class="soon-card">
+    <div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div>
+    <span class="pill">Coming soon</span>
+    <h2>Idea Builder</h2>
+    <p>Tell us your grade, subject, and topic, and get 3–4 ready-to-try VR lesson ideas built from our locations, assets, AI characters, and teacher tools.</p>
+    <ul class="soon-list">
+      <li>Pick a grade band, subject, and topic</li>
+      <li>Get suggested locations, assets, and activities</li>
+      <li>Request an experience built from your favorite idea</li>
+    </ul>
+  </div></div>
+</section>
+
+<footer>Questions about an experience? Contact your OptimaEd representative.</footer>
+
+<dialog id="detail" aria-labelledby="d-title"></dialog>
+
+<script src="experiences.js"></script>
+<script src="locations.js"></script>
+<script>
+(function(){
+  /* ── SETTINGS ──────────────────────────────────────────────
+     REQUEST_LINK: where the "Request this experience" button goes.
+     Use a form URL (e.g. a Microsoft Form) or "mailto:someone@optimaed.com".
+     Leave "" to hide the button.                                         */
+  const REQUEST_LINK = "";
+
+  const GRADES = ["3-5","6-8","9-12"];
+  const SUBJECTS = ["Math","English Language Arts","Foreign Languages","Science","History","Art","Holiday/Theme","Electives"];
+  const TABS = ["experiences","locations","assets","ideas"];
+  const COLORS = {"Math":"--c-math","English Language Arts":"--c-ela","Foreign Languages":"--c-lang","Science":"--c-sci","History":"--c-hist","Art":"--c-art","Holiday/Theme":"--c-hol","Electives":"--c-elec"};
+  const gradeLabel = g => "Grades " + g;
+
+  const data = (window.EXPERIENCES || []).map((e,i) => ({
+    grades:[], subjects:[], activities:[], collection:"", blurb:"", summary:"", turnIn:"", teacherLink:"", image:"", status:"", ...e,
+    id: i
+  }));
+  const collections = [...new Set(data.map(d => d.collection).filter(Boolean))].sort();
+
+  const state = { tab:"experiences", q:"", grades:new Set(), subjects:new Set(), collections:new Set(), sort:"az" };
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const cvar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  function thumbHTML(d, eager){
+    const sub = d.subjects[0] || "Electives";
+    const c1 = cvar(COLORS[sub] || "--c-elec");
+    const c2 = cvar(COLORS[d.subjects[1]] || COLORS[sub] || "--c-elec");
+    const img = d.image ? `<img src="${esc(d.image)}" alt="" ${eager ? "" : 'loading="lazy"'} onerror="this.remove()">` : `
+      <svg class="art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="128" cy="18" r="34" fill="#fff"/><circle cx="20" cy="86" r="26" fill="#fff"/>
+        <rect x="64" y="40" width="44" height="44" rx="10" fill="#fff" transform="rotate(18 86 62)"/>
+      </svg>`;
+    const badge = d.status ? `<span class="badge dev">${esc(d.status)}</span>` : (d.collection ? `<span class="badge">${esc(d.collection)}</span>` : "");
+    return `<div class="thumb${d.image ? " has-img" : ""}" style="background:linear-gradient(135deg,${c1},${c2})">${img}${badge}<span class="sub">${esc(d.subjects.join(" · "))}</span></div>`;
+  }
+
+  function tagsHTML(d){
+    return d.grades.map(g => `<span class="tag grade">${esc(g)}</span>`).join("") +
+           d.subjects.map(s => `<span class="tag">${esc(s)}</span>`).join("");
+  }
+
+  function matches(d, skip){
+    if (skip !== "grades" && state.grades.size && !d.grades.some(g => state.grades.has(g))) return false;
+    if (skip !== "subjects" && state.subjects.size && !d.subjects.some(s => state.subjects.has(s))) return false;
+    if (skip !== "collections" && state.collections.size && !state.collections.has(d.collection)) return false;
+    if (state.q){
+      const hay = [d.name,d.blurb,d.summary,d.collection,d.turnIn,...d.subjects,...d.activities].join(" ").toLowerCase();
+      if (!state.q.split(/\s+/).every(w => hay.includes(w))) return false;
+    }
+    return true;
+  }
+
+  function buildFilter(el, values, key, labelFn){
+    el.innerHTML = values.map(v => `
+      <label class="opt"><input type="checkbox" value="${esc(v)}" data-key="${key}"><span>${esc(labelFn ? labelFn(v) : v)}</span><span class="count"></span></label>`).join("");
+  }
+
+  function updateCounts(){
+    document.querySelectorAll("#filters .opt input").forEach(inp => {
+      const key = inp.dataset.key, v = inp.value;
+      const n = data.filter(d => matches(d, key) && (key === "collections" ? d.collection === v : d[key].includes(v))).length;
+      inp.closest(".opt").querySelector(".count").textContent = n;
+      inp.closest(".opt").classList.toggle("zero", n === 0 && !inp.checked);
+      inp.checked = state[key].has(v);
+    });
+  }
+
+  function sorted(list){
+    const firstGrade = d => d.grades.length ? Math.min(...d.grades.map(g => GRADES.indexOf(g))) : 9;
+    const firstSub = d => d.subjects.length ? SUBJECTS.indexOf(d.subjects[0]) : 99;
+    const byName = (a,b) => a.name.localeCompare(b.name);
+    const s = [...list];
+    if (state.sort === "az") s.sort(byName);
+    if (state.sort === "za") s.sort((a,b) => byName(b,a));
+    if (state.sort === "grade") s.sort((a,b) => firstGrade(a)-firstGrade(b) || byName(a,b));
+    if (state.sort === "subject") s.sort((a,b) => firstSub(a)-firstSub(b) || byName(a,b));
+    return s;
+  }
+
+  function render(){
+    const list = sorted(data.filter(d => matches(d)));
+    $("#result").textContent = `${list.length} experience${list.length === 1 ? "" : "s"}`;
+    $("#grid").innerHTML = list.length ? list.map(d => `
+      <button class="card" data-id="${d.id}" aria-haspopup="dialog">
+        ${thumbHTML(d)}
+        <div class="card-body">
+          <h3>${esc(d.name)}</h3>
+          <div class="tags">${tagsHTML(d)}</div>
+          <p>${esc(d.blurb)}</p>
+          <span class="more">View details →</span>
+        </div>
+      </button>`).join("")
+      : `<div class="empty">No experiences match those filters. <button class="chip-x" id="empty-clear">Clear filters</button></div>`;
+
+    const chips = [
+      ...[...state.grades].map(v => ["grades",v,gradeLabel(v)]),
+      ...[...state.subjects].map(v => ["subjects",v,v]),
+      ...[...state.collections].map(v => ["collections",v,v]),
+      ...(state.q ? [["q",state.q,`“${state.q}”`]] : [])
+    ];
+    $("#active").innerHTML = chips.map(([k,v,l]) => `<button class="chip-x" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ✕</button>`).join("");
+    updateCounts();
+    writeURL();
+  }
+
+  function openDetail(id){
+    const d = data[id]; if (!d) return;
+    const acts = d.activities.length
+      ? `<ul>${d.activities.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`
+      : `<p class="soon">Activity details coming soon.</p>`;
+    const materials = d.teacherLink
+      ? `<a class="btn" href="${esc(d.teacherLink)}" target="_blank" rel="noopener">Open teacher materials ↗</a>`
+      : `<span class="btn" aria-disabled="true">Teacher materials coming soon</span>`;
+    const request = REQUEST_LINK
+      ? `<a class="btn ghost" href="${esc(requestHref(d))}" target="_blank" rel="noopener">Request this experience</a>` : "";
+    $("#detail").innerHTML = `
+      <div class="d-head">${thumbHTML(d, true)}<button class="d-close" aria-label="Close">×</button></div>
+      <div class="d-body">
+        <h2 id="d-title">${esc(d.name)}</h2>
+        <div class="tags">${tagsHTML(d)}${d.collection ? `<span class="tag">${esc(d.collection)}</span>` : ""}</div>
+        <p>${esc(d.blurb)}</p>
+        <section class="d-sec"><h3>Summary</h3>${d.summary ? `<p>${esc(d.summary)}</p>` : `<p class="soon">Summary coming soon.</p>`}</section>
+        <section class="d-sec"><h3>Interactive activities</h3>${acts}</section>
+        ${d.turnIn ? `<section class="d-sec"><h3>Turn it in (optional)</h3><div class="turnin">${esc(d.turnIn)}</div></section>` : ""}
+        <section class="d-sec"><h3>Teacher materials</h3><div class="btn-row">${materials}${request}</div></section>
+      </div>`;
+    const dlg = $("#detail");
+    dlg.showModal();
+    dlg.querySelector(".d-close").focus();
+    setURL(buildURL(d.id));
+  }
+  function requestHref(d){
+    if (REQUEST_LINK.startsWith("mailto:"))
+      return REQUEST_LINK + (REQUEST_LINK.includes("?") ? "&" : "?") + "subject=" + encodeURIComponent("VR experience request: " + d.name);
+    return REQUEST_LINK;
+  }
+
+  // ───────── LOCATIONS ─────────
+  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const SETTINGS = ["Ancient World","Medieval","American History & Government","Historic Cities & Towns","Literature Settings","Nature & Environments","Space","Science & Labs","Arts & Culture","Everyday & Community","Fantasy & Seasonal","Meeting & Work Spaces"];
+  const SHOW = ["Used in an experience","New locations"];
+  const locs = (window.LOCATIONS || []).map((l,i) => ({ settings:[], subjects:[], usedIn:[], tags:"", image:"", ...l, id:i,
+    hay: norm([l.name, l.tags, ...(l.settings||[]), ...(l.subjects||[]), ...(l.usedIn||[])].join(" ")) }));
+  const LS = { q:"", settings:new Set(), subjects:new Set(), show:new Set(), sort:"setting" };
+
+  function lMatch(l, skip){
+    if (skip !== "settings" && LS.settings.size && !l.settings.some(v => LS.settings.has(v))) return false;
+    if (skip !== "subjects" && LS.subjects.size && !l.subjects.some(v => LS.subjects.has(v))) return false;
+    if (skip !== "show"){
+      if (LS.show.has("Used in an experience") && !l.usedIn.length) return false;
+      if (LS.show.has("New locations") && !l.isNew) return false;
+    }
+    if (LS.q){ for (const w of norm(LS.q).split(/\s+/)) if (w && !l.hay.includes(w)) return false; }
+    return true;
+  }
+  function lHas(l, key, v){
+    if (key === "show") return v === "New locations" ? l.isNew : l.usedIn.length > 0;
+    return l[key].includes(v);
+  }
+  function renderLocations(){
+    const list = locs.filter(l => lMatch(l));
+    const byName = (a,b) => a.name.localeCompare(b.name);
+    if (LS.sort === "az") list.sort(byName);
+    else list.sort((a,b) => SETTINGS.indexOf(a.settings[0]) - SETTINGS.indexOf(b.settings[0]) || byName(a,b));
+    $("#l-result").textContent = `${list.length} location${list.length === 1 ? "" : "s"}`;
+    $("#l-grid").innerHTML = list.length ? list.map(l => `
+      <article class="lcard">
+        <div class="limg">${l.image ? `<img src="${esc(l.image)}" alt="" loading="lazy" onerror="this.remove()">` : "Photo coming soon"}${l.isNew ? `<span class="badge">New</span>` : ""}</div>
+        <div class="lbody">
+          <h3>${esc(l.name)}</h3>
+          <div class="tags">${l.settings.map(v => `<span class="tag grade">${esc(v)}</span>`).join("")}${l.subjects.map(v => `<span class="tag">${esc(v)}</span>`).join("")}</div>
+          ${l.usedIn.length ? `<div class="used">Used in: ${l.usedIn.map(n => `<button data-exp="${esc(n)}">${esc(n)}</button>`).join(", ")}</div>` : ""}
+        </div>
+      </article>`).join("")
+      : `<div class="empty" style="grid-column:1/-1">No locations match. <button class="chip-x" id="l-empty-clear">Clear filters</button></div>`;
+    document.querySelectorAll("#l-filters .opt input").forEach(inp => {
+      const key = inp.dataset.key, v = inp.value;
+      const n = locs.filter(l => lMatch(l, key) && lHas(l, key, v)).length;
+      inp.closest(".opt").querySelector(".count").textContent = n;
+      inp.closest(".opt").classList.toggle("zero", n === 0 && !inp.checked);
+      inp.checked = LS[key].has(v);
+    });
+    $("#l-active").innerHTML = [
+      ...["settings","subjects","show"].flatMap(k => [...LS[k]].map(v => [k,v,v])),
+      ...(LS.q ? [["q", LS.q, `“${LS.q}”`]] : [])
+    ].map(([k,v,l]) => `<button class="chip-x" data-k="${k}" data-v="${esc(v)}">${esc(l)} ✕</button>`).join("");
+    writeURL();
+  }
+  buildFilter($("#l-f-settings"), SETTINGS, "settings");
+  buildFilter($("#l-f-subjects"), SUBJECTS, "subjects");
+  buildFilter($("#l-f-show"), SHOW, "show");
+  const lClear = () => { LS.q = ""; $("#l-q").value = ""; LS.settings.clear(); LS.subjects.clear(); LS.show.clear(); renderLocations(); };
+  $("#l-filters").addEventListener("change", e => {
+    const inp = e.target; if (!inp.dataset.key) return;
+    inp.checked ? LS[inp.dataset.key].add(inp.value) : LS[inp.dataset.key].delete(inp.value);
+    renderLocations();
+  });
+  $("#l-clear").addEventListener("click", lClear);
+  let lt; $("#l-q").addEventListener("input", e => { clearTimeout(lt); lt = setTimeout(() => { LS.q = e.target.value.trim(); renderLocations(); }, 120); });
+  $("#l-sort").addEventListener("change", e => { LS.sort = e.target.value; renderLocations(); });
+  $("#l-active").addEventListener("click", e => {
+    const b = e.target.closest(".chip-x"); if (!b) return;
+    if (b.dataset.k === "q"){ LS.q = ""; $("#l-q").value = ""; } else LS[b.dataset.k].delete(b.dataset.v);
+    renderLocations();
+  });
+  $("#l-grid").addEventListener("click", e => {
+    if (e.target.id === "l-empty-clear") return lClear();
+    const b = e.target.closest("[data-exp]"); if (!b) return;
+    const d = data.find(x => x.name === b.dataset.exp); if (!d) return;
+    showTab("experiences"); openDetail(d.id);
+  });
+  $("#l-toggle").addEventListener("click", e => {
+    const open = $("#l-filters").classList.toggle("open");
+    e.currentTarget.setAttribute("aria-expanded", open);
+  });
+
+  // ───────── 3D ASSET LIBRARY ─────────
+  const A = { q:"", cat:"", sub:"", group:"", kind:"", shown:120, rows:null, loading:false };
+  const PAGE = 120;
+  const ICONS = {
+    "3D model":`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>`,
+    "360° sphere":`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><path d="M12 3a14 14 0 0 1 0 18"/></svg>`,
+    "Audio":`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`
+  };
+
+  function loadAssets(){
+    if (A.rows || A.loading) return;
+    A.loading = true;
+    const s = document.createElement("script");
+    s.src = "assets.js";
+    s.onload = () => {
+      A.rows = (window.ASSETS || []).map(([name,cat,sub,group,kind,tags]) =>
+        ({name,cat,sub,group,kind,tags, hay: norm([name,cat,sub,group,kind,tags].join(" "))}));
+      renderAssets();
+    };
+    s.onerror = () => { $("#a-result").textContent = "Couldn't load the asset list."; };
+    document.body.appendChild(s);
+  }
+
+  function aMatch(r, level){
+    if (A.kind && r.kind !== A.kind) return false;
+    if (level !== "cat"){
+      if (A.cat && r.cat !== A.cat) return false;
+      if (level !== "sub"){
+        if (A.sub && r.sub !== A.sub) return false;
+        if (level !== "group" && A.group && r.group !== A.group) return false;
+      }
+    }
+    if (A.q){ for (const w of norm(A.q).split(/\s+/)) if (w && !r.hay.includes(w)) return false; }
+    return true;
+  }
+
+  function countBy(list, key){
+    const m = new Map(); list.forEach(r => m.set(r[key], (m.get(r[key]) || 0) + 1));
+    return [...m.entries()].sort((a,b) => a[0] === "Location not set" ? 1 : b[0] === "Location not set" ? -1 : a[0].localeCompare(b[0]));
+  }
+
+  function renderTree(){
+    const base = A.rows.filter(r => aMatch(r, "cat"));
+    let html = `<button class="node" data-lvl="cat" data-v="" aria-pressed="${!A.cat}">All categories<span class="count">${base.length}</span></button>`;
+    for (const [cat, n] of countBy(base, "cat")){
+      html += `<button class="node" data-lvl="cat" data-v="${esc(cat)}" aria-pressed="${A.cat === cat && !A.sub}">${esc(cat)}<span class="count">${n}</span></button>`;
+      if (A.cat !== cat) continue;
+      const subs = countBy(A.rows.filter(r => r.cat === cat && aMatch(r, "sub")), "sub");
+      if (subs.length < 2 && !A.sub) continue;
+      for (const [sub, m] of subs){
+        html += `<button class="node l2" data-lvl="sub" data-v="${esc(sub)}" aria-pressed="${A.sub === sub && !A.group}">${esc(sub)}<span class="count">${m}</span></button>`;
+        if (A.sub !== sub) continue;
+        const groups = countBy(A.rows.filter(r => r.cat === cat && r.sub === sub && r.group && aMatch(r, "group")), "group");
+        for (const [g, k] of groups)
+          html += `<button class="node l3" data-lvl="group" data-v="${esc(g)}" aria-pressed="${A.group === g}">${esc(g)}<span class="count">${k}</span></button>`;
+      }
+    }
+    $("#a-tree").innerHTML = html;
+  }
+
+  function renderAssets(){
+    if (!A.rows) return;
+    const list = A.rows.filter(r => aMatch(r)).sort((a,b) => a.name.localeCompare(b.name, undefined, {numeric:true}));
+    $("#a-result").textContent = `${list.length.toLocaleString()} asset${list.length === 1 ? "" : "s"}`;
+    $("#a-list").innerHTML = list.length ? list.slice(0, A.shown).map(r => {
+      const cls = r.kind === "360° sphere" ? "s" : r.kind === "Audio" ? "a" : "";
+      const path = [r.cat, r.sub !== r.cat ? r.sub : "", r.group].filter(Boolean).join(" › ");
+      return `<div class="arow"><span class="ic ${cls}" title="${esc(r.kind)}">${ICONS[r.kind]}</span>
+        <div class="txt"><div class="nm">${esc(r.name)}</div><div class="path">${esc(path)}</div></div>
+        <button class="copy" data-name="${esc(r.name)}" aria-label="Copy name ${esc(r.name)}">Copy</button></div>`;
+    }).join("") : `<div class="empty" style="grid-column:1/-1">No assets match. Try a shorter word, or <button class="chip-x" id="a-empty-clear">clear filters</button></div>`;
+    $("#a-more").hidden = list.length <= A.shown;
+    $("#a-more").textContent = `Show more (${(list.length - A.shown).toLocaleString()} left)`;
+    const chips = [
+      ...(A.cat ? [["cat", A.cat]] : []), ...(A.sub ? [["sub", A.sub]] : []), ...(A.group ? [["group", A.group]] : []),
+      ...(A.kind ? [["kind", A.kind]] : []), ...(A.q ? [["q", `“${A.q}”`]] : [])
+    ];
+    $("#a-active").innerHTML = chips.map(([k,l]) => `<button class="chip-x" data-k="${k}">${esc(l)} ✕</button>`).join("");
+    renderTree();
+    writeURL();
+  }
+  function aReset(){ A.shown = PAGE; renderAssets(); }
+
+  $("#a-tree").addEventListener("click", e => {
+    const b = e.target.closest(".node"); if (!b) return;
+    const v = b.dataset.v, lvl = b.dataset.lvl;
+    if (lvl === "cat"){ A.cat = v; A.sub = ""; A.group = ""; }
+    if (lvl === "sub"){ A.sub = v; A.group = ""; }
+    if (lvl === "group"){ A.group = v; }
+    aReset();
+  });
+  let at; $("#a-q").addEventListener("input", e => { clearTimeout(at); at = setTimeout(() => { A.q = e.target.value.trim(); aReset(); }, 150); });
+  $("#a-suggest").addEventListener("click", e => { if (e.target.tagName !== "BUTTON") return; A.q = e.target.textContent; $("#a-q").value = A.q; aReset(); });
+  $("#a-kind").addEventListener("change", e => { A.kind = e.target.value; aReset(); });
+  $("#a-active").addEventListener("click", e => {
+    const b = e.target.closest(".chip-x"); if (!b) return;
+    const k = b.dataset.k;
+    if (k === "cat"){ A.cat = A.sub = A.group = ""; }
+    else if (k === "sub"){ A.sub = A.group = ""; }
+    else if (k === "q"){ A.q = ""; $("#a-q").value = ""; }
+    else if (k === "kind"){ A.kind = ""; $("#a-kind").value = ""; }
+    else A[k] = "";
+    aReset();
+  });
+  $("#a-more").addEventListener("click", () => { A.shown += PAGE; renderAssets(); });
+  $("#a-list").addEventListener("click", e => {
+    if (e.target.id === "a-empty-clear"){ A.q = A.cat = A.sub = A.group = A.kind = ""; $("#a-q").value = ""; $("#a-kind").value = ""; return aReset(); }
+    const b = e.target.closest(".copy"); if (!b) return;
+    const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1200); };
+    try { navigator.clipboard.writeText(b.dataset.name).then(done, done); } catch (err) { done(); }
+  });
+  $("#a-toggle").addEventListener("click", e => {
+    const open = $("#a-filters").classList.toggle("open");
+    e.currentTarget.setAttribute("aria-expanded", open);
+  });
+
+  // Tabs
+  function showTab(tab, focus){
+    if (!TABS.includes(tab)) tab = "experiences";
+    state.tab = tab;
+    TABS.forEach(t => {
+      const btn = $("#tab-" + t), on = t === tab;
+      btn.setAttribute("aria-selected", on);
+      btn.tabIndex = on ? 0 : -1;
+      $("#view-" + t).hidden = !on;
+    });
+    $("#search-box").hidden = tab !== "experiences";
+    if (tab === "assets") loadAssets();
+    if (focus) $("#tab-" + tab).focus();
+    writeURL();
+  }
+
+  // URL state so filtered views can be shared as links
+  function buildURL(open){
+    const p = new URLSearchParams();
+    if (state.tab !== "experiences"){
+      p.set("tab", state.tab);
+      if (state.tab === "locations"){
+        if (LS.q) p.set("lq", LS.q);
+        if (LS.settings.size) p.set("setting", [...LS.settings].join(","));
+      }
+      if (state.tab === "assets"){
+        if (A.q) p.set("aq", A.q);
+        if (A.cat) p.set("acat", A.cat);
+        if (A.sub) p.set("asub", A.sub);
+        if (A.group) p.set("aplace", A.group);
+        if (A.kind) p.set("atype", A.kind);
+      }
+    } else {
+      if (state.q) p.set("q", state.q);
+      if (state.grades.size) p.set("grade", [...state.grades].join(","));
+      if (state.subjects.size) p.set("subject", [...state.subjects].join(","));
+      if (state.collections.size) p.set("collection", [...state.collections].join(","));
+      if (state.sort !== "az") p.set("sort", state.sort);
+      if (open !== undefined) p.set("open", slug(data[open].name));
+    }
+    const s = p.toString();
+    return location.pathname + (s ? "?" + s : "");
+  }
+  // Some embedded previews block URL updates; the page should keep working there.
+  function setURL(u){ try { history.replaceState(null, "", u); } catch (e) {} }
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  function writeURL(){ if (!$("#detail").open) setURL(buildURL()); }
+  function readURL(){
+    const p = new URLSearchParams(location.search);
+    state.q = (p.get("q") || "").toLowerCase();
+    (p.get("grade") || "").split(",").filter(v => GRADES.includes(v)).forEach(v => state.grades.add(v));
+    (p.get("subject") || "").split(",").filter(v => SUBJECTS.includes(v)).forEach(v => state.subjects.add(v));
+    (p.get("collection") || "").split(",").filter(v => collections.includes(v)).forEach(v => state.collections.add(v));
+    if (["az","za","grade","subject"].includes(p.get("sort"))) state.sort = p.get("sort");
+    $("#q").value = state.q; $("#sort").value = state.sort;
+    A.q = p.get("aq") || ""; A.cat = p.get("acat") || ""; A.sub = p.get("asub") || "";
+    A.group = p.get("aplace") || ""; A.kind = p.get("atype") || "";
+    $("#a-q").value = A.q; $("#a-kind").value = A.kind;
+    LS.q = p.get("lq") || ""; $("#l-q").value = LS.q;
+    (p.get("setting") || "").split(",").filter(v => SETTINGS.includes(v)).forEach(v => LS.settings.add(v));
+    return { open: p.get("open"), tab: p.get("tab") || "experiences" };
+  }
+
+  // Init
+  buildFilter($("#f-grades"), GRADES, "grades", gradeLabel);
+  buildFilter($("#f-subjects"), SUBJECTS, "subjects");
+  buildFilter($("#f-collections"), collections, "collections");
+  if (!collections.length){ $("#h-collections").hidden = true; }
+  const init = readURL();
+  render();
+  renderLocations();
+  showTab(init.tab);
+  if (init.open && state.tab === "experiences"){ const d = data.find(x => slug(x.name) === init.open); if (d) openDetail(d.id); }
+
+  // Events
+  $(".tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) showTab(b.dataset.tab); });
+  $(".tabs").addEventListener("keydown", e => {
+    const i = TABS.indexOf(state.tab);
+    if (e.key === "ArrowRight") showTab(TABS[(i+1) % TABS.length], true);
+    else if (e.key === "ArrowLeft") showTab(TABS[(i-1+TABS.length) % TABS.length], true);
+    else return;
+    e.preventDefault();
+  });
+  $("#filters").addEventListener("change", e => {
+    const inp = e.target; if (!inp.dataset.key) return;
+    inp.checked ? state[inp.dataset.key].add(inp.value) : state[inp.dataset.key].delete(inp.value);
+    render();
+  });
+  let t; $("#q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); render(); }, 120); });
+  $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+  const clearAll = () => { state.q=""; $("#q").value=""; state.grades.clear(); state.subjects.clear(); state.collections.clear(); render(); };
+  $("#clear").addEventListener("click", clearAll);
+  $("#active").addEventListener("click", e => {
+    const b = e.target.closest(".chip-x"); if (!b) return;
+    if (b.dataset.k === "q"){ state.q=""; $("#q").value=""; } else state[b.dataset.k].delete(b.dataset.v);
+    render();
+  });
+  $("#grid").addEventListener("click", e => {
+    if (e.target.id === "empty-clear") return clearAll();
+    const c = e.target.closest(".card"); if (c) openDetail(+c.dataset.id);
+  });
+  const dlg = $("#detail");
+  dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".d-close")) dlg.close(); });
+  dlg.addEventListener("close", () => setURL(buildURL()));
+  $("#toggle-filters").addEventListener("click", e => {
+    const open = $("#filters").classList.toggle("open");
+    e.currentTarget.setAttribute("aria-expanded", open);
+  });
+})();
+</script>
+</body>
+</html>
