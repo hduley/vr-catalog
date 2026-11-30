@@ -209,6 +209,39 @@ window.EXPERIENCES = [
     turnIn: "", teacherLink: "", image: "images/g6-forces-and-newtons-law.jpg", status: "",
     reviewNote: "Designed for Grade 6."
   },
+  {
+    name: "Extreme Weather: Flooding and Tornadoes",
+    grades: ["3-5"],
+    subjects: ["Science"],
+    collection: "",
+    blurb: "Watch a flood turn into a tornado, then compare the damage.",
+    summary: "Students experience the powerful effects of extreme weather in an immersive simulation that begins with flooding and transitions into a tornado. They observe how rising water and powerful winds change the surrounding environment, then use evidence gathered throughout the simulation to compare the effects of flooding and tornadoes and explore how extreme weather can impact communities.",
+    activities: [
+      "Observe Flooding: explore how rising water affects the surrounding environment",
+      "Observe a Tornado: witness how powerful winds transform the environment as the simulation progresses",
+      "See, Think, Wonder: use the interactive pinboard to record observations, share interpretations, and develop questions about extreme weather",
+      "Compare and Discuss: use evidence from the simulation to compare flooding and tornadoes and their impact on communities"
+    ],
+    turnIn: "Export the See, Think, Wonder pinboard and upload it.",
+    teacherLink: "", image: "images/extreme-weather.jpg", status: "",
+    reviewNote: "New in this update. Designed for Grade 4. Doc subjects: Science, Earth Science, Environmental Science (all filed under Science)."
+  },
+  {
+    name: "Cellular Reactions: Exploring Osmosis",
+    grades: ["9-12"],
+    subjects: ["Science"],
+    collection: "",
+    blurb: "Predict and watch red blood cells swell, shrink, or hold steady.",
+    summary: "Students become cellular scientists, investigating how different solutions affect red blood cells. They predict and observe how cells swell, shrink, or maintain their shape in hypotonic, hypertonic, and isotonic environments, then use evidence to explain how water movement across the cell membrane affects cell size.",
+    activities: [
+      "Predict and Experiment: examine healthy red blood cells, predict how each solution will affect them, and place solution bottles in the testing area to run the experiment",
+      "Observe Cell Changes: visit three stations to see cells swell, shrink, or keep their size",
+      "Explain Your Findings: use observations to explain how water movement affects cell size and support conclusions about osmosis"
+    ],
+    turnIn: "",
+    teacherLink: "", image: "images/cellular-reactions-osmosis.jpg", status: "",
+    reviewNote: "New in this update. Designed for Grade 10. Doc subjects: Biology, Life Science (filed under Science)."
+  },
 
   // ───────────────────── HISTORY & SOCIAL STUDIES ─────────────────────
   {
@@ -502,6 +535,23 @@ window.EXPERIENCES = [
     turnIn: "How did Frederick Douglass use the Fourth of July to expose contradictions in American freedom? Explain why he delivered the speech, support your interpretation with evidence from his words and historical context, and identify one connection and one difference between his argument and a contemporary issue.",
     teacherLink: "", image: "images/frederick-douglass.jpg", status: "",
     reviewNote: ""
+  },
+  {
+    name: "Oregon Trail: The Journey Begins",
+    grades: ["3-5", "6-8"],
+    subjects: ["History"],
+    collection: "",
+    blurb: "Pack your wagon in 1846 and decide what to leave behind.",
+    summary: "Students travel back to 1846 and step into the role of pioneers heading west on the Oregon Trail. They decide which supplies to keep as they face river crossings, mountain passes, and limited resources, exploring how geography and difficult choices shaped westward migration.",
+    activities: [
+      "Pack Your Wagon: choose six essential supplies from eight available items",
+      "River Crossing: navigate a challenging crossing and decide which two supplies to leave behind",
+      "Mountain Pass: face difficult terrain and approaching winter while narrowing supplies to three essentials",
+      "Reach Oregon: evaluate the remaining supplies and reflect on how those choices affect survival and starting a new home"
+    ],
+    turnIn: "",
+    teacherLink: "", image: "images/oregon-trail.jpg", status: "",
+    reviewNote: "New in this update. Doc says grades 4-7 (spans 3-5 and 6-8). Doc subjects: Social Studies, U.S. History, Geography (filed under History)."
   },
 
   // ───────────────────────── MATH ─────────────────────────
@@ -911,6 +961,42 @@ window.EXPERIENCES = [
     ],
     turnIn: "", teacherLink: "", image: "images/first-time-in-egypt.jpg", status: "",
     reviewNote: "Summary drafted from the activity list — confirm."
+  },
+  {
+    name: "The Mayflower",
+    grades: ["3-5", "6-8", "9-12"],
+    subjects: ["History", "Holiday/Theme"],
+    collection: "First Time In",
+    blurb: "Learn VR basics aboard a replica of the Mayflower.",
+    summary: "A beginner-friendly introduction to VR tools set at the landing of the Mayflower. Students explore a VR replica of the ship, practice teleporting, unpack and sort the Pilgrims' belongings, discuss what was most necessary, and use 3D assets to build a first settlement.",
+    activities: [
+      "Gallery walk with photos and facts about the Mayflower voyage",
+      "Four Corners: practice teleporting around the Mayflower",
+      "Unpack the Mayflower and sort items into categories",
+      "Discuss which items would have been most necessary",
+      "Use 3D assets to build a first settlement"
+    ],
+    turnIn: "",
+    teacherLink: "", image: "images/mayflower.jpg", status: "",
+    reviewNote: "New in this update. Summary drafted from activity notes — confirm. Holiday/Theme added for Thanksgiving."
+  },
+  {
+    name: "The Outsiders",
+    grades: ["6-8", "9-12"],
+    subjects: ["English Language Arts"],
+    collection: "First Time In",
+    blurb: "Learn VR basics in 1960s Tulsa: Greasers vs. Socs.",
+    summary: "A beginner-friendly introduction to VR tools set in 1960s Tulsa, Oklahoma, the world of The Outsiders. Students explore the setting, teleport and sort to compare Greasers and Socs, make inferences at the drive-in, and build their own hangout.",
+    activities: [
+      "Explore Tulsa, Oklahoma in the 1960s",
+      "Teleport activity: Greaser vs. Soc",
+      "Sort traits and items into categories: Soc, Greaser, or Both",
+      "Drawing at the Drive-in: make inferences and compare pictures",
+      "Build a hangout"
+    ],
+    turnIn: "",
+    teacherLink: "", image: "images/the-outsiders.jpg", status: "",
+    reviewNote: "New in this update. Summary drafted from activity notes — confirm."
   }
 
 ];
