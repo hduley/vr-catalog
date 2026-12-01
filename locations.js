@@ -373,7 +373,9 @@ window.LOCATIONS = [
    "English Language Arts"
   ],
   "tags": "Old West, frontier, cowboys",
-  "usedIn": [],
+  "usedIn": [
+   "Oregon Trail: The Journey Begins"
+  ],
   "isNew": false
  },
  {
@@ -1244,7 +1246,7 @@ window.LOCATIONS = [
   ],
   "tags": "beach, island, ocean, sunset",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Winter Island",
@@ -1259,7 +1261,7 @@ window.LOCATIONS = [
   ],
   "tags": "winter, snow, island, mountains",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Mars",
@@ -1272,7 +1274,7 @@ window.LOCATIONS = [
   ],
   "tags": "Mars, red planet",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Orbis Mars",
@@ -1286,7 +1288,7 @@ window.LOCATIONS = [
   ],
   "tags": "Mars, meeting space, futuristic",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Orbis",
@@ -1299,7 +1301,7 @@ window.LOCATIONS = [
   ],
   "tags": "meeting space, futuristic, amphitheater",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Optima Hi Tech",
@@ -1314,7 +1316,7 @@ window.LOCATIONS = [
   ],
   "tags": "technology, futuristic, screens",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Cottage",
@@ -1327,7 +1329,7 @@ window.LOCATIONS = [
   ],
   "tags": "cozy room, house, small group",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Pool House",
@@ -1340,7 +1342,7 @@ window.LOCATIONS = [
   ],
   "tags": "lounge, pool, small group",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Dusk",
@@ -1353,7 +1355,7 @@ window.LOCATIONS = [
   ],
   "tags": "open space, meeting, sunset",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Floor",
@@ -1366,7 +1368,7 @@ window.LOCATIONS = [
   ],
   "tags": "open floor, blank space, sunset",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Freelance",
@@ -1379,7 +1381,7 @@ window.LOCATIONS = [
   ],
   "tags": "office, meeting space",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Headquarters 22",
@@ -1392,7 +1394,7 @@ window.LOCATIONS = [
   ],
   "tags": "office, meeting space, palm trees",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Headquarters 22 (Coworking)",
@@ -1405,7 +1407,7 @@ window.LOCATIONS = [
   ],
   "tags": "office, coworking, meeting space",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Lobby",
@@ -1418,7 +1420,7 @@ window.LOCATIONS = [
   ],
   "tags": "lobby, entrance, meeting space",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Mountain Forum",
@@ -1431,7 +1433,7 @@ window.LOCATIONS = [
   ],
   "tags": "forum, presentation, mountains",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Mountain Forum (Coworking)",
@@ -1444,7 +1446,7 @@ window.LOCATIONS = [
   ],
   "tags": "forum, coworking, mountains",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Office",
@@ -1457,7 +1459,7 @@ window.LOCATIONS = [
   ],
   "tags": "office, meeting space",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Office 23",
@@ -1470,7 +1472,7 @@ window.LOCATIONS = [
   ],
   "tags": "office, meeting space",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Round Office",
@@ -1483,7 +1485,7 @@ window.LOCATIONS = [
   ],
   "tags": "office, round table, meeting space",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Conference Room",
@@ -1496,7 +1498,7 @@ window.LOCATIONS = [
   ],
   "tags": "conference, meeting, presentation",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Conference 23",
@@ -1509,7 +1511,7 @@ window.LOCATIONS = [
   ],
   "tags": "conference, meeting, presentation",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Sky Studio (Coworking)",
@@ -1522,7 +1524,7 @@ window.LOCATIONS = [
   ],
   "tags": "studio, coworking, city view",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Sky Studio 23 (Coworking)",
@@ -1535,7 +1537,7 @@ window.LOCATIONS = [
   ],
   "tags": "studio, coworking, city view",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Studio",
@@ -1548,7 +1550,7 @@ window.LOCATIONS = [
   ],
   "tags": "studio, blank room, presentation",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Workshop Room",
@@ -1561,7 +1563,7 @@ window.LOCATIONS = [
   ],
   "tags": "workshop, training, group work",
   "usedIn": [],
-  "isNew": true
+  "isNew": false
  },
  {
   "name": "Workshop Room (Small)",
@@ -1573,6 +1575,48 @@ window.LOCATIONS = [
    "Electives"
   ],
   "tags": "workshop, training, small group",
+  "usedIn": [],
+  "isNew": false
+ },
+ {
+  "name": "Sky Studio 23",
+  "image": "images/locations/sky-studio-23.jpg",
+  "settings": [
+   "Meeting & Work Spaces"
+  ],
+  "subjects": [
+   "Electives"
+  ],
+  "tags": "studio, city view, meeting space",
+  "usedIn": [],
+  "isNew": true
+ },
+ {
+  "name": "Santa's Workshop Classroom",
+  "image": "images/locations/santa-s-workshop-classroom.jpg",
+  "settings": [
+   "Fantasy & Seasonal"
+  ],
+  "subjects": [
+   "Holiday/Theme",
+   "English Language Arts"
+  ],
+  "tags": "Christmas, Santa, North Pole, elves, winter, holiday, classroom",
+  "usedIn": [],
+  "isNew": true
+ },
+ {
+  "name": "The Victorian Mansion",
+  "image": "images/locations/the-victorian-mansion.jpg",
+  "settings": [
+   "Historic Cities & Towns",
+   "Literature Settings"
+  ],
+  "subjects": [
+   "English Language Arts",
+   "History"
+  ],
+  "tags": "Victorian, mansion, 1800s, house, mystery",
   "usedIn": [],
   "isNew": true
  }
